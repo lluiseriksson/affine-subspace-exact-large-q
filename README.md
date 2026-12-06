@@ -32,7 +32,7 @@ This repository contains the manuscript (`paper.tex`, `paper.pdf`), Computer Mod
 python3 verify_zero_float.py
 python3 verify_independent.py
 
-# 2. Constructive Lean 4.31.0 build & axiom audit (32 theorems, 0 sorry, 0 warnings, 0 Classical.choice)
+# 2. Constructive Lean 4.31.0 build & axiom audit (41 theorems, 0 sorry, 0 warnings, 0 Classical.choice)
 cd Lean4 && lake build && lake env lean AuditAxioms.lean
 ```
 

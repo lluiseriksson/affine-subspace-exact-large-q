@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate publication-grade Computer Modern 3-panel figure for Cycle 43 (ARR-2026-12NAJK3WHW9HJVBS).
+Generate publication-grade Computer Modern 3-panel figure for ARR-2026-12NAJK3WHW9HJVBS.
 """
 import math
 import pathlib
@@ -29,12 +29,12 @@ plt.subplots_adjust(left=0.055, right=0.985, top=0.88, bottom=0.14, wspace=0.28)
 # ----------------------------------------------------------------------------
 ax = axes[0]
 q_pp = np.array([3, 4, 5, 7, 8, 9, 11, 13, 16, 25, 49, 64, 101, 256, 521, 997], dtype=float)
-# Exact monotone all-d>=2 cliff values (with exact F_3 Proposition 1 at q=3: 5/39)
+# Exact monotone all-d>=2 cliff values (with q=3 JP_3(6) = 4/7 drop 2/21 and uniform r2, r3)
 cliff_vals = []
 for q_f in q_pp:
     q = int(q_f)
     if q == 3:
-        cliff_vals.append(5.0 / 39.0)
+        cliff_vals.append(2.0 / 21.0)
         continue
     ceil = 1.0 - 1.0 / q
     r1 = (q * q - 1) / (q ** 3 - 1)
@@ -42,17 +42,17 @@ for q_f in q_pp:
     g_leq = (q - 1) * (q * q - 1) / (q * (q ** 3 - 1))
     g_high = (q - 1) / (q * (q + 1) * (math.sqrt(q) + 1))
     g_m1, g_m2, g_m3 = 1e9, 1e9, 1e9
+    r2 = min(q, math.ceil(math.sqrt(q)))
+    r3 = min(q, math.ceil(math.sqrt(q)) + 1)
     for u in range(1, int(math.sqrt(q)) + 2):
         if (u - 1) ** 2 >= q:
             continue
         if u + 2 <= q:
             g_m1 = min(g_m1, (q * q - q * u - 1) / (q * (q * q + q + 1)))
         if u + 1 <= q:
-            r2 = min(q, math.ceil(math.sqrt(q))) if 2 * u <= math.sqrt(q) else max(2, u)
             ub2 = ((u + 1) * (1 - r2 * r1 + r2 * (r2 - 1) / (2 * q * q)) + (q - 1) * fac * (q - 1) * (q - u) / (q * q)) / q
             g_m2 = min(g_m2, ceil - ub2)
         if u >= 2:
-            r3 = min(q, u + 1 if 2 * u >= math.sqrt(q) else math.ceil(2 * math.sqrt(q)))
             ub3 = ((q + u) * (1 - r3 * r1 + r3 * (r3 - 1) / (2 * q * q))) / q
             g_m3 = min(g_m3, ceil - ub3)
     cliff_vals.append(min(g_leq, g_high, g_m1, g_m2, g_m3))
@@ -96,7 +96,7 @@ ax.axhline(0.0, color="#333333", linestyle="--", linewidth=1.0)
 ax.fill_between(deltas, -0.52, 0.0, color="#2e7d32", alpha=0.06)
 ax.set_title(r"(b) Local $L^1$ Subspace Stability (Thm. 2)")
 ax.set_xlabel(r"Normalized symmetric difference $\Delta_1 = |A \triangle C^*| / |C^*|$")
-ax.set_ylabel(r"Guaranteed excess $\lambda^*_q(d, 1, A) - c_q(d, 0)$")
+ax.set_ylabel(r"Asymptotic excess $\lambda^*_q(n, d, 1, A) - c_q(d, 0)$")
 ax.set_xlim(0.0, 1.95)
 ax.set_ylim(-0.48, 0.08)
 ax.grid(True, linestyle=":", alpha=0.4)
@@ -118,11 +118,11 @@ q_dense = np.linspace(3.8, 13.5, 200)
 ax.semilogy(qs_c, ceils - cq_inf, color="#2e7d32", marker="s", markersize=4.3, linewidth=1.5,
             label=r"Full gap $(1 - 1/q) - c_q(\infty, 0)$")
 ax.semilogy(qs_c, c43_inf_breaks, color="#1f4e79", marker="o", markersize=4.6, linewidth=1.7,
-            label="Thm. 5(b) asymp. ($1.67\\times$–$3.13\\times$)")
+            label="Thm. 5(b) asymp. (1.67–3.13$\\times$)")
 ax.semilogy(qs_c, c43_d2_breaks, color="#d35400", marker="^", markersize=4.5, linewidth=1.4,
             label=r"Thm. 5(b) uniform all $d \geq 2$")
 ax.semilogy(c42_qs, c42_breaks, color="#7f8c8d", linestyle=":", marker="x", markersize=4.8, linewidth=1.2,
-            label=r"Prior [C42] asymp.")
+            label=r"Prior [7] asymp.")
 ax.semilogy(q_dense, 1.0 / (8000.0 * q_dense ** 2), color="#c0392b", linestyle="--", linewidth=1.3,
             label=r"Thm. 5(a) universal $\frac{1}{8000 q^2}$")
 ax.set_title(r"(c) Optimal $\Theta(q^{-2})$ & Certified Breaks")

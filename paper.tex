@@ -52,11 +52,11 @@ Let $q = p^e \ge 3$ be a prime power, let $n \ge d \ge 1$ be integers, and for $
     \lambda^*_q(n, d, 1, A) \le c_q(d, 0) - \bigl(2 c_q(d, 0) - 1\bigr)\Delta_1 + \frac{\Delta_1^2}{2} + O_d(q^{-n}),
   \]
   proving that $C^*$ is a strict quantitative local maximizer inside the $L^1$ ball $\Delta_1 < 2(2 c_q(d, 0) - 1)$ (radius $> 0.2405$ for $q = 3$, and $\ge 2/3 \to 2$ for all $q \ge 4$).
-  \item \emph{Self-contained quantitative full-line Fourier rigidity in $\F_q^n$:} Using an elementary $4$-line Freiman-$4/3$ subgroup lemma and Lagrange's theorem, we prove that whenever the full-line density $\mu_{\mathrm{line}}(A) := \Prob_{L \in \Aff_q(n, 1)}[L \subset A]$ satisfies $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$ ($\eta_0 = 1/450$ for $q \ge 4$; $\eta_0 = 1/1800$ for $q \ge 3$), the large Fourier spectrum generates an exact $\F_q$-linear subspace $H = \Gamma + \Gamma$ of size $q^r$ and $A$ lies inside the Theorem~2 stability ball of a single coset $C^*$ of $H^\perp$, forcing $\lambda^*_q(d, 1, A) \le c_q(d, 0)$.
+  \item \emph{Self-contained quantitative full-line Fourier rigidity in $\F_q^n$:} Using an elementary $4$-line Freiman-$4/3$ subgroup lemma and Lagrange's theorem, we prove that whenever the full-line density $\mu_{\mathrm{line}}(A) := \Prob_{L \in \Aff_q(n, 1)}[L \subset A]$ satisfies $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2 + q^{-n}$ ($\eta_0 = 1/450$ for $q \ge 4$; $\eta_0 = 1/1800$ for $q \ge 3$), the large Fourier spectrum generates an exact $\F_q$-linear subspace $H = \Gamma + \Gamma$ of size $q^r$ and $A$ lies inside the Theorem~2 stability ball of a single coset $C^*$ of $H^\perp$, forcing $\lambda^*_q(n, d, 1, A) \le c_q(d, 0) + O_d(q^{-n})$.
   \item \emph{Exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for all large prime powers and every dimension $d \ge 2$:} Uniting Theorems~1--3 with a projective Paley--Zygmund single-line bound and one-sided Paley--Zygmund on $(|H \cap A| - q)_+$, we prove $\lambda^*_q(d, 1) = c_q(d, 0) = \prod_{i=1}^d (1 - q^{-i})$ \emph{exactly} for every prime power $q \ge 320{,}000$ and every finite dimension $d \ge 2$.
   \item \emph{Optimal universal $\Theta(q^{-2})$ breaking for all $q \ge 3$ and $14$ certified bounds across $q \in \{4, 5, 7, 8, 9, 11, 13\}$:} For every prime power $q \ge 3$, $\limsup_{d \to \infty} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{8000 q^2}$ (resolving Open Problem~1 of~\cite{ErikssonCoprime2026}); moreover, combining Theorem~1 with exact rational Sturm and adaptive Bernstein certification establishes uniform all-$d \ge 2$ breaking of $1 - 1/q$ for every $q \in \{4, 5, 7, 8, 9, 11, 13\}$ and sharpens all prior asymptotic breaks for $q \in \{4, 5, 7, 8, 9\}$ by factors of $1.67\times$ to $3.13\times$.
 \end{enumerate}
-All core algebraic, non-line cliff, Bonferroni, Freiman-$4/3$, Paley--Zygmund, and threshold inequalities ($32$ theorems) are constructively formalized in zero-dependency Lean~4.31.0 (no \texttt{sorry}, warnings, or \texttt{Classical.choice}); the harmonic-analysis, projective incidence, and affine-flat averaging bridges are proved in prose and cross-checked by two AST-audited zero-float Python verifiers.
+All core algebraic, non-line cliff, Bonferroni, Freiman-$4/3$, Paley--Zygmund, and threshold inequalities ($41$ theorems, including polymorphic reflection over arbitrary ordered commutative rings covering all real $\sqrt{q}$) are constructively formalized in zero-dependency Lean~4.31.0 (no \texttt{sorry}, warnings, or \texttt{Classical.choice}); the harmonic-analysis, projective incidence, and affine-flat averaging bridges are proved in prose and cross-checked by two AST-audited zero-float Python verifiers.
 \end{abstract}
 
 % ============================================================================
@@ -114,7 +114,7 @@ Let $q \ge 3$ be a prime power, let $n \ge d \ge 1$, let $C^* \subset \F_q^n$ be
   \lambda^*_q(n, d, 1, A)
   \le c_q(d, 0) - \bigl(2 c_q(d, 0) - 1\bigr)\Delta_1 + \frac{\Delta_1^2}{2} + O_d(q^{-n}).
 \end{equation}
-Consequently, for every $A$ with $0 < \Delta_1 < 2\bigl(2 c_q(d, 0) - 1\bigr)$ (radius $> 0.2405$ for $q = 3$, and $> \frac{2(q - 3)}{q - 1} \ge \frac{2}{3} \to 2$ for all $q \ge 4$), $\limsup_{n \to \infty} \lambda^*_q(n, d, 1, A) < c_q(d, 0)$ strictly.
+Consequently, for every sequence $A_n \subseteq \F_q^n$ whose normalized symmetric difference satisfies $0 < \liminf_{n \to \infty} \Delta_1(A_n) \le \limsup_{n \to \infty} \Delta_1(A_n) < 2\bigl(2 c_q(d, 0) - 1\bigr)$ (radius $> 0.2405$ for $q = 3$, and $> \frac{2(q - 3)}{q - 1} \ge \frac{2}{3} \to 2$ for all $q \ge 4$), $\limsup_{n \to \infty} \lambda^*_q(n, d, 1, A_n) < c_q(d, 0)$ strictly.
 \end{theorem}
 
 \begin{theorem}[Self-Contained Quantitative Full-Line Fourier Rigidity in $\F_q^n$]
@@ -165,7 +165,7 @@ Figure~\ref{fig:overview} summarizes the $\Omega(q^{-3/2})$ non-line cliff acros
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_exact_large_q.pdf}
-\caption{Summary of Cycle~43 main theorems. (a)~Universal $\Omega(q^{-3/2})$ non-line hyperplane cliff of Theorem~\ref{thm:cliff} across prime powers $q \in [3, 997]$ ($d \ge 2$): exact monotone all-$d \ge 2$ drop vs.\ the Baer-barrier scale $\frac{q - 1}{q(q + 1)(\sqrt{q} + 1)}$ and the subspace gap $q^{-2}$. (b)~Exact local $L^1$ subspace stability profile of Theorem~\ref{thm:local}: guaranteed upper bound $\lambda^*_q(d, 1, A) - c_q(d, 0) \le -(2 c_q(d, 0) - 1)\Delta_1 + \Delta_1^2/2$ across $q \in \{3, 4, 5, 9, 25\}$. (c)~Optimal $\Theta(q^{-2})$ breaking of Theorem~\ref{thm:q2-certs} across $q \in \{4, 5, 7, 8, 9, 11, 13\}$: uniform all-$d \ge 2$ breaks, $1.67\times$--$3.13\times$ sharpened asymptotic breaks vs.~\cite{ErikssonCoprime2026}, and universal $\frac{1}{8000 q^2}$ curve.}
+\caption{Summary of the main theorems. (a)~Universal $\Omega(q^{-3/2})$ non-line hyperplane cliff of Theorem~\ref{thm:cliff} across prime powers $q \in [3, 997]$ ($d \ge 2$): exact monotone all-$d \ge 2$ drop vs.\ the Baer-barrier scale $\frac{q - 1}{q(q + 1)(\sqrt{q} + 1)}$ and the subspace gap $q^{-2}$. (b)~Exact local $L^1$ subspace stability profile of Theorem~\ref{thm:local}: asymptotic ($n \to \infty$) upper bound $\lambda^*_q(n, d, 1, A) - c_q(d, 0) \le -(2 c_q(d, 0) - 1)\Delta_1 + \Delta_1^2/2$ across $q \in \{3, 4, 5, 9, 25\}$. (c)~Optimal $\Theta(q^{-2})$ breaking of Theorem~\ref{thm:q2-certs} across $q \in \{4, 5, 7, 8, 9, 11, 13\}$: uniform all-$d \ge 2$ breaks, $1.67\times$--$3.13\times$ sharpened asymptotic breaks vs.~\cite{ErikssonCoprime2026}, and universal $\frac{1}{8000 q^2}$ curve.}
 \label{fig:overview}
 \end{figure}
 
@@ -184,7 +184,7 @@ Let $q \ge 3$, $d \ge 2$, $B \subseteq \F_q^{d+1}$, and $x \in B$. Let $S_x \sub
     \frac{M_1(x)}{\theta_d} \le 1 - r\,\frac{q^2 - 1}{q^3 - 1} + \frac{r(r - 1)}{2 q^2};
   \]
   \item $M_1(x) \le \theta_d - \frac{r \theta_{d-1}^2}{\theta_{d-1} + (r - 1)\theta_{d-2}}$, hence $\frac{M_1(x)}{\theta_d} \le 1 - \frac{r \cdot \frac{q^2 - 1}{q^3 - 1}}{1 + (r - 1)/q}$;
-  \item if $L \subset \F_q^{d+1}$ is any affine line with $x \notin L$ and $m := |L \cap B|$, then $M_1(x) \le (q + 1 - m) q^{d-1}$, hence $\frac{M_1(x)}{\theta_d} \le \frac{q^3}{q^3 - 1}\cdot\frac{(q - 1)(q + 1 - m)}{q^2}$.
+  \item if $L \subset \F_q^{d+1}$ is any affine line with $x \notin L$ and $m := |L \cap B| \ge 1$, then $M_1(x) \le (q + 1 - m) q^{d-1}$, hence $\frac{M_1(x)}{\theta_d} \le \frac{q^3}{q^3 - 1}\cdot\frac{(q - 1)(q + 1 - m)}{q^2}$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -198,7 +198,7 @@ A hyperplane $H \ni x$ satisfies $H \cap B = \{x\}$ if and only if its projectiv
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:cliff}]
-For $q = 3$ and $d \ge 2$, Proposition~1 of~\cite{ErikssonCoprime2026} (combined with the $q$-ary Jensen--Parseval cap for $k \ge 6$ and the $2$-line bound for $k \le 3$ non-line) shows that the maximum non-line ratio is attained at $k = 4$: $\frac{M_1(B; \F_3^{d+1})}{3\theta_d} \le \frac{14}{27}\frac{M}{M - 1} \le \frac{14}{27}\cdot\frac{27}{26} = \frac{7}{13}$, giving drop $\frac{2}{3} - \frac{7}{13} = \frac{5}{39} > \frac{1}{6 \cdot 3\sqrt{3}}$.
+For $q = 3$ and $d \ge 2$, Proposition~1 of~\cite{ErikssonCoprime2026} (with the $2$-line bound for $k \le 3$ non-line) gives $\frac{M_1(B; \F_3^{d+1})}{3\theta_d} \le \frac{14}{27}\frac{M}{M - 1} \le \frac{14}{27}\cdot\frac{27}{26} = \frac{7}{13}$ for all non-line subsets of size $k \le 5$, while for all $k \ge 6$ the $q$-ary Jensen--Parseval cap~\cite[Theorem~2(c)]{ErikssonCoprime2026} gives $\frac{M_1(B; \F_3^{d+1})}{3\theta_d} \le \mathrm{JP}_3(6) = \frac{4}{7}$ (since $\frac{7}{13} < \frac{4}{7}$ and $\mathrm{JP}_3(k)$ decreases for $k \ge 6$). Hence every non-line $B \subseteq \F_3^{d+1}$ drops below $\frac{2}{3}$ by at least $\frac{2}{3} - \frac{4}{7} = \frac{2}{21} > \frac{1}{6 \cdot 3\sqrt{3}}$ (\texttt{thm1\_q3\_jp6\_\allowbreak drop\_beats\_cliff}).
 
 Assume now $q \ge 4$ and $d \ge 2$, and set $k := |B|$. Since $M_1(B; \F_q^{d+1}) = \sum_{x \in B} M_1(x)$, we consider three exhaustive ranges for $k$.
 
@@ -220,31 +220,45 @@ The function $u \mapsto \frac{u^2 - u - q}{(q - 1)(q + u) + u^2}$ is strictly in
   \left(1 - \frac{1}{q}\right) - \mathrm{JP}_q(q + u)
   \ge \frac{q - 1}{q(q + 1)(\sqrt{q} + 1)}.
 \end{equation}
-Algebraic reflection confirms that~\eqref{eq:baer-drop} exceeds $\frac{1}{3 q\sqrt{q}} > \frac{1}{6 q\sqrt{q}}$ for all $q \ge 4$ (\texttt{thm1\_jp\_cliff\_\allowbreak all\_q\_ge\_4}), exceeds $\frac{3}{4 q\sqrt{q}}$ for all $q \ge 25$ (\texttt{thm1\_jp\_cliff\_\allowbreak all\_q\_ge\_25}), and exceeds $\frac{9}{10 q\sqrt{q}}$ for all $q \ge 256$ (\texttt{thm1\_jp\_cliff\_\allowbreak all\_q\_ge\_256}).
+Polymorphic ring reflection over arbitrary ordered commutative rings (hence valid for all real $s = \sqrt{q}$, square or non-square) confirms that~\eqref{eq:baer-drop} satisfies $\frac{q - 1}{q(q + 1)(\sqrt{q} + 1)} < \frac{1}{q\sqrt{q}}$ (\texttt{thm1\_baer\_\allowbreak lt\_inv\_qs}), exceeds $\frac{1}{3 q\sqrt{q}} > \frac{1}{6 q\sqrt{q}}$ for all real $q \ge 4$ (\texttt{thm1\_jp\_cliff\_\allowbreak all\_q\_ge\_4}), exceeds $\frac{3}{4 q\sqrt{q}}$ for all real $q \ge 25$ (\texttt{thm1\_jp\_cliff\_\allowbreak all\_q\_ge\_25}), and exceeds $\frac{9}{10 q\sqrt{q}}$ for all real $q \ge 256$ (\texttt{thm1\_jp\_cliff\_\allowbreak all\_q\_ge\_256}).
 
-\emph{Range 3 ($k = q + u$ with $1 \le u < \sqrt{q} + 1$, i.e.\ $(u - 1)^2 < q$).} Let $m := \max_L |L \cap B| \in \{2, \dots, q\}$ and fix a line $L$ attaining $|L \cap B| = m$. Split into three exhaustive cases on $m$:
+\emph{Range 3 ($k = q + u$ with $1 \le u < \sqrt{q} + 1$, i.e.\ $(u - 1)^2 < q$).} Write $s := \sqrt{q} \in \mathbb{R}_{> 0}$ and define the Bonferroni-$2$ upper-bound profile from Lemma~\ref{lem:proj-avoid}(i) by $f_q(r) := 1 - r\frac{q^2 - 1}{q^3 - 1} + \frac{r(r - 1)}{2 q^2}$. For any real $0 \le r_1 \le r_2 \le q$,
+\[
+  f_q(r_1) - f_q(r_2)
+  = (r_2 - r_1)\,\frac{2 q^2(q^2 - 1) - (r_1 + r_2 - 1)(q^3 - 1)}{2 q^2(q^3 - 1)}
+  \ge 0
+\]
+because $r_1 + r_2 - 1 \le 2 q - 1$ and $2 q^2(q^2 - 1) - (2 q - 1)(q^3 - 1) = (q - 1)(q^2 - q + 1) > 0$ (\texttt{thm1\_bonf2\_\allowbreak monotone\_in\_r}). Let $m := \max_L |L \cap B| \in \{2, \dots, q\}$ and fix a line $L$ attaining $|L \cap B| = m$. Split into three exhaustive cases on $m$:
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
-  \item \emph{Case M1 ($m \ge u + 2$):} Every $x \in L \cap B$ ($m$ points) has $r(x) \ge 2$, hence $M_1(x) \le (q - 1) q^{d-1}$; every $x \in B \setminus L$ ($q + u - m$ points) satisfies $M_1(x) \le (q + 1 - m) q^{d-1}$ by Lemma~\ref{lem:proj-avoid}(iii). By the exact quadratic identity $m(q - 1) + (q + u - m)(q + 1 - m) = q^2 - q + u - (m - u - 2)(q - m) \le q^2 - q + u$ (\texttt{thm1\_case\_M1\_quadratic\_identity}), we obtain
+  \item \emph{Case M1 ($m \ge u + 2$):} Every $x \in L \cap B$ ($m$ points) has $r(x) \ge 2$, hence $M_1(x) \le (q - 1) q^{d-1}$; every $x \in B \setminus L$ ($q + u - m$ points) satisfies $M_1(x) \le (q + 1 - m) q^{d-1}$ by Lemma~\ref{lem:proj-avoid}(iii) (with $m \ge 3$). By the exact quadratic identity $m(q - 1) + (q + u - m)(q + 1 - m) = q^2 - q + u - (m - u - 2)(q - m) \le q^2 - q + u$ (\texttt{thm1\_case\_M1\_\allowbreak quadratic\_identity}), we obtain
   \[
     \left(1 - \frac{1}{q}\right) - \frac{M_1(B)}{q\theta_d}
     \ge \frac{q - 1}{q} - \frac{q^2 - q + u}{q^2 + q + 1}
     = \frac{q^2 - q u - 1}{q(q^2 + q + 1)}.
   \]
-  For all $q \ge 4$ and $u < \sqrt{q} + 1$, this exceeds $\frac{1}{2 q}$ (and exceeds $\frac{9}{10 q\sqrt{q}}$ for all $q \ge 256$, \texttt{thm1\_case\_M1\_beats\_cliff\_ge\_256}).
-  \item \emph{Case M2 ($m = u + 1$):} Every $x \in L \cap B$ ($u + 1$ points) has the $q - 1$ points of $B \setminus L$ covered by lines other than $L$, each containing at most $m - 1 = u$ points of $B \setminus \{x\}$, so $r(x) \ge 1 + \lceil (q - 1)/u \rceil$. Since $(u - 1)^2 < q$, we have $u(u - 2) < q - 1$ (\texttt{thm1\_case\_M2\_r\_on\_lb}), so $r(x) \ge u$ for all $u \ge 2$, while if $2 u \le \sqrt{q}$ then $1 + \lceil (q - 1)/u \rceil \ge \lceil \sqrt{q} \rceil$. Setting $r_2 := \min(q, \lceil \sqrt{q} \rceil)$ when $2 u \le \sqrt{q}$ and $r_2 := \max(2, u)$ otherwise, Lemma~\ref{lem:proj-avoid}(i) on $L \cap B$ and Lemma~\ref{lem:proj-avoid}(iii) on $B \setminus L$ ($q - 1$ points, each with $M_1(x) \le (q - u) q^{d-1}$) yield
+  Since $u < s + 1$, for every real $q \ge 9$ ($s \ge 3$, setting $a := s - 3 \ge 0$),
   \[
-    \frac{M_1(B)}{q\theta_d}
-    \le \frac{u + 1}{q}\!\left(1 - r_2\,\frac{q^2 - 1}{q^3 - 1} + \frac{r_2(r_2 - 1)}{2 q^2}\right)
-      + \frac{q - 1}{q}\cdot\frac{q^3}{q^3 - 1}\cdot\frac{(q - 1)(q - u)}{q^2}.
+    \frac{q^2 - q u - 1}{q(q^2 + q + 1)} - \frac{1}{q s}
+    > \frac{s^5 - 2 s^4 - s^3 - s^2 - s - 1}{s^3(s^4 + s^2 + 1)}
+    = \frac{a^5 + 13 a^4 + 65 a^3 + 152 a^2 + 155 a + 41}{s^3(s^4 + s^2 + 1)} > 0
   \]
-  Expanding in powers of $q^{-1}$: when $2 u \le \sqrt{q}$ ($r_2 \ge \sqrt{q}$), the leading drop below $1 - \frac{1}{q}$ is $\frac{(u + 1)\sqrt{q}}{q^2} - O(q^{-2}) \ge \frac{2}{q\sqrt{q}} - O(q^{-2})$; when $2 u > \sqrt{q}$ ($r_2 = u$), the leading drop is $\frac{u(u + 1)}{q^2} - O(q^{-2}) \ge \frac{1}{4 q} - O(q^{-2})$. Direct rational arithmetic (verified across $q \in [4, 500]$ and $q \ge 256$ in \texttt{verify\_zero\_float.py}) confirms drop $> \frac{1}{6 q\sqrt{q}}$ for all $q \ge 4$, $> \frac{3}{4 q\sqrt{q}}$ for all $q \ge 25$, and $> \frac{9}{10 q\sqrt{q}}$ for all $q \ge 256$.
-  \item \emph{Case M3 ($2 \le m \le u$, so $u \ge 2$):} Every $x \in B$ has $r(x) \ge \lceil \frac{q + u - 1}{m - 1} \rceil \ge 1 + \lceil \frac{q}{u - 1} \rceil$. Since $(u - 1)^2 < q$, $u(u - 1) < q + (u - 1)$ (\texttt{thm1\_case\_M3\_r\_lb}), giving $r(x) \ge u + 1$; if $2 u < \sqrt{q}$, then $1 + \lceil \frac{q}{u - 1} \rceil \ge \lceil 2\sqrt{q} \rceil$. Setting $r_3 := u + 1$ when $2 u \ge \sqrt{q}$ and $r_3 := \min(q, \lceil 2\sqrt{q} \rceil)$ when $2 u < \sqrt{q}$, Lemma~\ref{lem:proj-avoid}(i) summed over all $k = q + u$ points gives:
-  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
-    \item for $2 u \ge \sqrt{q}$ ($r_3 = u + 1$), the exact polynomial identity $2 q^2(q - 1) - (q + u)(2 q^2 - 2 q(u + 1) + u(u + 1)) = u(u + 1)(q - u)$ (\texttt{thm1\_case\_M3\_exact\_bonf2\_identity}) gives drop $\frac{u(u + 1)(q - u)}{2 q^3} - O(q^{-2}) \ge \frac{1}{8 q} - O(q^{-2}) \gg \frac{9}{10 q\sqrt{q}}$;
-    \item for $2 u < \sqrt{q}$ ($r_3 \ge 2\sqrt{q}$), the drop is at least $(1 - \frac{1}{q}) - (1 + \frac{1}{2\sqrt{q}})(1 - \frac{2}{\sqrt{q}} + \frac{2}{q}) - O(q^{-2}) \ge \frac{3}{2\sqrt{q}} - O(q^{-1}) \gg \frac{9}{10 q\sqrt{q}}$.
-  \end{itemize}
+  (\texttt{thm1\_case\_M1\_\allowbreak all\_real\_q\_ge\_9}), strictly exceeding $\frac{1}{q s} > \frac{q - 1}{q(q + 1)(s + 1)}$.
+  \item \emph{Case M2 ($m = u + 1$):} Every $x \in L \cap B$ ($u + 1$ points) has the $q - 1$ points of $B \setminus L$ covered by lines other than $L$, each containing at most $m - 1 = u$ points of $B \setminus \{x\}$, so $r(x) \ge 1 + \lceil (q - 1)/u \rceil$. Since $u < s + 1$, we have $\frac{q - 1}{u} = \frac{s^2 - 1}{u} > s - 1$, hence $r(x) \ge \lceil s \rceil =: r_2$ uniformly for \emph{all} $1 \le u < s + 1$ (with $s \le r_2 \le q$). Applying Lemma~\ref{lem:proj-avoid}(i) with $r_2$ on $L \cap B$ (using $f_q(r_2) \le f_q(s)$) and Lemma~\ref{lem:proj-avoid}(iii) (with $m = u + 1 \ge 2$) on $B \setminus L$ yields
+  \[
+    \left(1 - \frac{1}{q}\right) - \frac{M_1(B)}{q\theta_d}
+    \ge D_{\mathrm{M2}}(q, u, s)
+    := \frac{q - 1}{q} - \frac{u + 1}{q}\,f_q(s) - \frac{q - 1}{q}\cdot\frac{q^3}{q^3 - 1}\cdot\frac{(q - 1)(q - u)}{q^2}.
+  \]
+  Observe that $D_{\mathrm{M2}}(s^2, u, s)$ is affine-linear in $u$ with positive slope $\frac{2 s^6 - 5 s^5 + 3 s^4 - 3 s^3 + s^2 - s + 1}{2 s^5(s^6 - 1)} > 0$ for all real $s \ge 3$ (\texttt{thm1\_case\_M2\_\allowbreak coeff\_u\_pos}), so its minimum over $u \ge 1$ occurs at $u = 1$. Evaluating at $u = 1$ with $a := s - 4 \ge 0$ gives, for \emph{every} real $q \ge 16$ ($s \ge 4$),
+  \begin{align*}
+    s^5(s^6 - 1)\!\left(D_{\mathrm{M2}}(s^2, 1, s) - \frac{1}{s^3}\right)
+    &= a^8 + 28 a^7 + 337 a^6 + 2264 a^5 + 9198 a^4 \\
+    &\quad + 22755 a^3 + 32357 a^2 + 22169 a + 3795 > 0
+  \end{align*}
+  (\texttt{thm1\_case\_M2\_\allowbreak all\_real\_q\_ge\_16}), again strictly beating $\frac{1}{q s} > \frac{q - 1}{q(q + 1)(s + 1)}$.
+  \item \emph{Case M3 ($2 \le m \le u$, so $u \ge 2$):} Every $x \in B$ has $r(x) \ge \lceil \frac{q + u - 1}{m - 1} \rceil \ge 1 + \lceil \frac{q}{u - 1} \rceil$. Since $1 \le u - 1 < s$, we have $\frac{q}{u - 1} > s$, so $r(x) \ge \lceil s \rceil + 1 =: r_3$ uniformly (with $r_3 \le q$ for $q \ge 4$). Write $r_3 = s + 1 + \delta$ with $\delta := \lceil s \rceil - s \in [0, 1)$; then $u \le \lceil s \rceil = r_3 - 1 = s + \delta$ holds for every integer $u$ with $(u - 1)^2 < q$. Since $f_q(r_3) > 0$, the drop $D_{\mathrm{M3}}(q, u, r_3) := (1 - \frac{1}{q}) - \frac{q + u}{q}\,f_q(r_3)$ is minimized over $u \le s + \delta$ at $u = s + \delta$. Clearing the positive denominator $2 s^6(s^6 - 1)$ in $D_{\mathrm{M3}}(s^2, s + \delta, s + 1 + \delta) - \frac{1}{s^3}$ produces a cubic in $\delta$ whose $\delta^3$ coefficient is identically $-(s^6 - 1) < 0$. Using $\delta^3 \le 1$ (valid on $\delta \in [0, 1)$) strictly lowers the numerator to a bivariate polynomial in $(a, \delta) = (s - 4, \delta)$ whose every coefficient is strictly positive for all real $s \ge 4$ ($q \ge 16$) and $\delta \in [0, 1)$ (\texttt{thm1\_case\_M3\_\allowbreak all\_real\_q\_ge\_16}), proving $D_{\mathrm{M3}} > \frac{1}{q s} > \frac{q - 1}{q(q + 1)(s + 1)}$ for all real $q \ge 16$.
 \end{itemize}
-Combining Ranges~1--3 completes the proof of Theorem~\ref{thm:cliff}.
+Finally, for the seven remaining prime powers $q \in \{4, 5, 7, 8, 9, 11, 13\}$ below $16$, exact integer arithmetic in Lean~4 (\texttt{thm1\_small\_prime\_\allowbreak powers\_4\_to\_13}) verifies that Cases~M1, M2 ($r_2 = \lceil\sqrt{q}\rceil$), and M3 ($r_3 = \min(q, \lceil\sqrt{q}\rceil + 1)$) all exceed $\frac{1}{6 q\sqrt{q}}$ for every valid $u$ (and \texttt{verify\_zero\_float.py} cross-checks all $113$ prime powers $3 \le q \le 500$ plus large prime powers up to $320{,}003$). Thus for every $q \ge 16$, Range~2~\eqref{eq:baer-drop} is the unique bottleneck of Ranges~1--3, completing the non-asymptotic proof of Theorem~\ref{thm:cliff}(a)--(c).
 \end{proof}
 
 % ============================================================================
@@ -252,34 +266,40 @@ Combining Ranges~1--3 completes the proof of Theorem~\ref{thm:cliff}.
 \label{sec:local}
 
 \begin{proof}[Proof of Theorem~\ref{thm:local}]
-Let $C^* \subset \F_q^n$ be a codimension-$d$ affine subspace ($|C^*| = q^{n-d}$), and write $D := C^* \setminus A$ (size $\delta |C^*|$) and $E := A \setminus C^*$ (size $\epsilon' |C^*|$), so $\Delta_1 = \delta + \epsilon'$. For a uniformly random $d$-flat $F \in \Aff_q(n, d)$, set $X_D(F) := |F \cap D|$ and $X_E(F) := |F \cap E|$. Partition $\Aff_q(n, d)$ according to $|F \cap C^*| \in \{0, 1, q, q^2, \dots, q^d\}$:
+Let $C^* \subset \F_q^n$ be a codimension-$d$ affine subspace ($|C^*| = q^{n-d}$), and write $D := C^* \setminus A$ (size $\delta |C^*|$) and $E := A \setminus C^*$ (size $\epsilon' |C^*|$), so $\Delta_1 = \delta + \epsilon'$. For a uniformly random $d$-flat $F \in \Aff_q(n, d)$, set $X_D(F) := |F \cap D|$, $X_E(F) := |F \cap E|$, and let
+\[
+  p_1(n, d) := \Prob_{F \in \Aff_q(n, d)}\bigl[|F \cap C^*| = 1\bigr]
+  = \frac{c_q(d, 0)}{\prod_{j=0}^{d-1}\bigl(1 - q^{-(n - j)}\bigr)}
+  = c_q(d, 0) + \Theta_d(q^{-n}) \in \bigl(c_q(d, 0), 1\bigr].
+\]
+Partition $\Aff_q(n, d)$ according to $|F \cap C^*| \in \{0, 1, q, q^2, \dots, q^d\}$:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \emph{When $|F \cap C^*| = 1$ (probability $c_q(d, 0)$):} We have $|F \cap A| = 1$ if and only if $X_D(F) + X_E(F) = 0$. By the integer Bonferroni-$2$ indicator inequality (\texttt{thm2\_bonf2\_indicator}),
+  \item \emph{When $|F \cap C^*| = 1$ (probability $p_1(n, d)$):} We have $|F \cap A| = 1$ if and only if $X_D(F) + X_E(F) = 0$. By the integer Bonferroni-$2$ indicator inequality (\texttt{thm2\_bonf2\_indicator}),
   \[
     \mathbf{1}_{|F \cap C^*| = 1,\, |F \cap A| = 1}
     \le \mathbf{1}_{|F \cap C^*| = 1}\!\left(1 - X_D(F) - X_E(F) + \binom{X_D(F) + X_E(F)}{2}\right).
   \]
-  By symmetry of $\Aff_q(n, d)$ acting transitively on points of $C^*$ (resp.\ $\F_q^n \setminus C^*$), every point $x \in C^*$ lies in the same fraction $c_q(d, 0)$ of $d$-flats meeting $C^*$ solely at $x$, and every point $e \in \F_q^n \setminus C^*$ lies in a $d$-flat $F$ meeting $C^*$ in $1$ point if and only if $\mathrm{dir}(F) + \mathrm{dir}(C^*) = \F_q^n$, which likewise occurs with exact probability $c_q(d, 0)$! Hence
+  By affine symmetry of $\Aff_q(n, d)$ acting transitively on points of $C^*$ (resp.\ $\F_q^n \setminus C^*$), every point $x \in C^*$ lies in a $d$-flat $F$ meeting $C^*$ solely at $x$ iff $\mathrm{dir}(F) \oplus \mathrm{dir}(C^*) = \F_q^n$, and every point $e \in \F_q^n \setminus C^*$ lies in a $d$-flat $F$ meeting $C^*$ in $1$ point iff $\mathrm{dir}(F) \oplus \mathrm{dir}(C^*) = \F_q^n$, both occurring with exact probability $p_1(n, d)$. Hence
   \[
-    \E\bigl[\mathbf{1}_{|F \cap C^*| = 1}\,X_D(F)\bigr] = c_q(d, 0)\,\delta, \qquad
-    \E\bigl[\mathbf{1}_{|F \cap C^*| = 1}\,X_E(F)\bigr] = c_q(d, 0)\,\epsilon'.
+    \E\bigl[\mathbf{1}_{|F \cap C^*| = 1}\,X_D(F)\bigr] = p_1(n, d)\,\delta, \qquad
+    \E\bigl[\mathbf{1}_{|F \cap C^*| = 1}\,X_E(F)\bigr] = p_1(n, d)\,\epsilon'.
   \]
-  Moreover, since every pair of distinct points in $\F_q^n$ is affinely independent and $|D \cup E| = \Delta_1 q^{n-d}$,
+  Moreover, since every pair of distinct points in $\F_q^n$ is affinely independent, $|D \cup E| = \Delta_1 q^{n-d}$, and $\frac{q^d - 1}{q^n - 1} \le q^{d - n}$ for all $n \ge d$,
   \begin{align*}
     \E\!\left[\mathbf{1}_{|F \cap C^*| = 1}\binom{X_D(F) + X_E(F)}{2}\right]
     &\le \E\!\left[\binom{|F \cap (D \cup E)|}{2}\right] \\
     &= \binom{q^d}{2}\frac{|D \cup E|(|D \cup E| - 1)}{q^n(q^n - 1)}
-    \le \frac{\Delta_1^2}{2} + O_d(q^{-n}).
+    \le \frac{\Delta_1^2}{2}.
   \end{align*}
-  \item \emph{When $|F \cap C^*| = 0$:} We have $|F \cap A| = 1 \implies X_E(F) \ge 1$, so $\mathbf{1}_{|F \cap C^*| = 0,\, |F \cap A| = 1} \le \mathbf{1}_{|F \cap C^*| = 0}\,X_E(F)$. Every point $e \in E$ lies in $d$-flats meeting $C^*$ in $1$ point with probability $c_q(d, 0)$ and disjoint from $C^*$ with probability $1 - c_q(d, 0)$ (since $e \notin C^*$ prevents $F \cap C^*$ from containing a line unless $\mathrm{dir}(F) + \mathrm{dir}(C^*) \neq \F_q^n$, and in fact $\Prob_{F \ni e}[|F \cap C^*| = 0] \le 1 - c_q(d, 0)$), giving $\E[\mathbf{1}_{|F \cap C^*| = 0}\,X_E(F)] \le (1 - c_q(d, 0))\,\epsilon'$.
-  \item \emph{When $|F \cap C^*| \ge q$:} We have $|F \cap A| = 1 \implies X_D(F) \ge |F \cap C^*| - 1 \ge q - 1$, so $\mathbf{1}_{|F \cap C^*| \ge q,\, |F \cap A| = 1} \le \frac{1}{q - 1}\,\mathbf{1}_{|F \cap C^*| \ge q}\,X_D(F)$. Since $\E[X_D(F)] = \delta$ and $\E[\mathbf{1}_{|F \cap C^*| = 1}\,X_D(F)] = c_q(d, 0)\,\delta$, we have $\E[\mathbf{1}_{|F \cap C^*| \ge q}\,X_D(F)] = (1 - c_q(d, 0))\,\delta$, contributing at most $\frac{1 - c_q(d, 0)}{q - 1}\,\delta$.
+  \item \emph{When $|F \cap C^*| = 0$:} We have $|F \cap A| = 1 \implies X_E(F) \ge 1$, so $\mathbf{1}_{|F \cap C^*| = 0,\, |F \cap A| = 1} \le \mathbf{1}_{|F \cap C^*| = 0}\,X_E(F)$. Every point $e \in E$ satisfies $\Prob_{F \ni e}[|F \cap C^*| = 0] \le 1 - \Prob_{F \ni e}[|F \cap C^*| = 1] = 1 - p_1(n, d)$, giving $\E[\mathbf{1}_{|F \cap C^*| = 0}\,X_E(F)] \le (1 - p_1(n, d))\,\epsilon'$.
+  \item \emph{When $|F \cap C^*| \ge q$:} We have $|F \cap A| = 1 \implies X_D(F) \ge |F \cap C^*| - 1 \ge q - 1$, so $\mathbf{1}_{|F \cap C^*| \ge q,\, |F \cap A| = 1} \le \frac{1}{q - 1}\,\mathbf{1}_{|F \cap C^*| \ge q}\,X_D(F)$. Since $\E[X_D(F)] = \delta$ and $\E[\mathbf{1}_{|F \cap C^*| = 1}\,X_D(F)] = p_1(n, d)\,\delta$, we have $\E[\mathbf{1}_{|F \cap C^*| \ge q}\,X_D(F)] = (1 - p_1(n, d))\,\delta$, contributing at most $\frac{1 - p_1(n, d)}{q - 1}\,\delta$.
 \end{enumerate}
 Summing all three expectations yields
 \[
   \lambda^*_q(n, d, 1, A)
-  \le c_q(d, 0) - \bigl(2 c_q(d, 0) - 1\bigr)\epsilon' - \frac{q\, c_q(d, 0) - 1}{q - 1}\,\delta + \frac{\Delta_1^2}{2} + O_d(q^{-n}).
+  \le p_1(n, d) - \bigl(2 p_1(n, d) - 1\bigr)\epsilon' - \frac{q\, p_1(n, d) - 1}{q - 1}\,\delta + \frac{\Delta_1^2}{2}.
 \]
-For every $q \ge 3$ and every $c \in (0, 1)$, $\frac{q c - 1}{q - 1} - (2 c - 1) = \frac{(q - 2)(1 - c)}{q - 1} > 0$ (\texttt{thm2\_removal\_\allowbreak dominates\_addition}), proving~\eqref{eq:local-stab}. Finally, $c_3(d, 0) > c_3(\infty, 0) > \frac{5601}{10000}$ gives radius $2(2 c_3(d, 0) - 1) > \frac{2404}{10000} > \frac{6}{25}$ (\texttt{thm2\_q3\_stability\_\allowbreak radius}), while $c_q(d, 0) > \frac{q - 2}{q - 1}$ for all $q \ge 4$ gives radius $> \frac{2(q - 3)}{q - 1} \ge \frac{2}{3}$ (\texttt{thm2\_q\_ge\_4\_\allowbreak stability\_radius}).
+Since $p_1(n, d) \in (c_q(d, 0), 1]$, replacing $p_1(n, d)$ by $c_q(d, 0)$ in the two negative linear coefficients only relaxes the upper bound, while $p_1(n, d) - c_q(d, 0) = O_d(q^{-n})$ is uniform in $A$. For every $q \ge 3$ and every $c \in (0, 1)$, $\frac{q c - 1}{q - 1} - (2 c - 1) = \frac{(q - 2)(1 - c)}{q - 1} > 0$ (\texttt{thm2\_removal\_\allowbreak dominates\_addition}), proving~\eqref{eq:local-stab}. Finally, $c_3(d, 0) > c_3(\infty, 0) > \frac{5601}{10000}$ gives radius $2(2 c_3(d, 0) - 1) > \frac{2404}{10000} > \frac{6}{25}$ (\texttt{thm2\_q3\_stability\_\allowbreak radius}), while $c_q(d, 0) > \frac{q - 2}{q - 1}$ for all $q \ge 4$ gives radius $> \frac{2(q - 3)}{q - 1} \ge \frac{2}{3}$ (\texttt{thm2\_q\_ge\_4\_\allowbreak stability\_radius}).
 \end{proof}
 
 % ============================================================================
@@ -322,7 +342,7 @@ whence $\sum_{\xi \notin \Gamma} |\widehat{1_A}(\xi)|^2 \le \frac{\eta_0}{\tau}\
   |\Gamma| \ge \frac{1 - \eta_0/\tau}{\alpha}.
 \end{equation}
 
-\emph{Step 2 (Additive subgroup $H = \Gamma + \Gamma$ via Lemma~\ref{lem:freiman43}).} Clearly $0 \in \Gamma = -\Gamma$ (since $1_A$ is real-valued, $|\widehat{1_A}(-\xi)| = |\widehat{1_A}(\xi)|$). For any $\xi \in \F_q^n$, write $\epsilon(\xi) := 1 - |\widehat{1_A}(\xi)|/\alpha \in [0, 1]$ and pick $e^{i\theta_\xi} \in S^1$ so that $\widehat{1_A}(\xi) = e^{i\theta_\xi}|\widehat{1_A}(\xi)|$. Direct expansion gives $\frac{1}{|A|}\sum_{x \in A} |\chi_\xi(x) - e^{i\theta_\xi}|^2 = 2\epsilon(\xi)$. By the triangle inequality in $L^2(A)$ applied to $\chi_{\xi_1 + \xi_2}(x) = \chi_{\xi_1}(x)\chi_{\xi_2}(x)$, we obtain $\sqrt{\epsilon(\xi_1 + \xi_2)} \le \sqrt{\epsilon(\xi_1)} + \sqrt{\epsilon(\xi_2)}$. Hence every $\xi \in \Gamma + \Gamma$ satisfies $\epsilon(\xi) \le 4\tau$, i.e.\ $|\widehat{1_A}(\xi)| \ge (1 - 4\tau)\alpha$. By Parseval's identity,
+\emph{Step 2 (Additive subgroup $H = \Gamma + \Gamma$ via Lemma~\ref{lem:freiman43}).} Clearly $0 \in \Gamma = -\Gamma$ (since $1_A$ is real-valued, $|\widehat{1_A}(-\xi)| = |\widehat{1_A}(\xi)|$). For any $\xi \in \F_q^n$, write $\epsilon(\xi) := 1 - |\widehat{1_A}(\xi)|/\alpha \in [0, 1]$ and pick $e^{i\theta_\xi} \in S^1$ so that $\widehat{1_A}(\xi) = e^{-i\theta_\xi}|\widehat{1_A}(\xi)|$. Direct expansion gives $\frac{1}{|A|}\sum_{x \in A} |\chi_\xi(x) - e^{i\theta_\xi}|^2 = 2 - 2\,\mathrm{Re}\bigl(e^{i\theta_\xi}\widehat{1_A}(\xi)/\alpha\bigr) = 2\epsilon(\xi)$, and moreover $z = e^{i\theta_\xi}$ minimizes $\|\chi_\xi - z\|_{L^2(A)}$ over all $z \in S^1$. Applying the $L^2(A)$ triangle inequality to $\chi_{\xi_1 + \xi_2} - e^{i(\theta_{\xi_1} + \theta_{\xi_2})} = \chi_{\xi_1}(\chi_{\xi_2} - e^{i\theta_{\xi_2}}) + e^{i\theta_{\xi_2}}(\chi_{\xi_1} - e^{i\theta_{\xi_1}})$ therefore yields $\sqrt{2\epsilon(\xi_1 + \xi_2)} \le \|\chi_{\xi_1 + \xi_2} - e^{i(\theta_{\xi_1} + \theta_{\xi_2})}\|_{L^2(A)} \le \sqrt{2\epsilon(\xi_1)} + \sqrt{2\epsilon(\xi_2)}$, i.e.\ $\sqrt{\epsilon(\xi_1 + \xi_2)} \le \sqrt{\epsilon(\xi_1)} + \sqrt{\epsilon(\xi_2)}$. Hence every $\xi \in \Gamma + \Gamma$ satisfies $\epsilon(\xi) \le 4\tau$, i.e.\ $|\widehat{1_A}(\xi)| \ge (1 - 4\tau)\alpha$. By Parseval's identity,
 \begin{equation}
 \label{eq:gamma2-ub}
   |\Gamma + \Gamma| \le \frac{1}{(1 - 4\tau)^2 \alpha}.
@@ -366,7 +386,7 @@ proving~\eqref{eq:rigidity-delta1}.
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
   \item If $r = d$, Theorem~\ref{thm:local} immediately yields $\lambda^*_q(n, d, 1, A) \le c_q(d, 0) + O_d(q^{-n})$.
   \item If $r \ge d + 1$, then $\lambda = q^{d+1}\alpha \le \frac{1}{(1 - 4\tau)^2} < \frac{5}{4}$, so $\lambda^*_q(n, d, 1, A) \le \E[|F \cap A|] = \frac{\lambda}{q} < \frac{5}{4 q} < \frac{5601}{10000} < c_q(d, 0)$ (\texttt{thm3\_wrong\_codimension\_eliminated}).
-  \item If $r \le d - 1$, then $\lambda = q^{d+1}\alpha \ge (1 - \frac{\eta_0}{\tau}) q^2 > \frac{9}{10} q^2$. If $q \ge 5$, $\lambda > 4 q$, so Chebyshev's inequality with threshold $2 q$ (as in~\cite[Theorem~4, Regime~2]{ErikssonCoprime2026}) gives $\lambda^*_q(n, d, 1, A) \le 1 - \frac{1}{q} - \frac{(q - 1)^2}{3 q^2 + q} + O_d(q^{-n}) < 1 - \frac{1}{q} - \frac{1}{q^2} + O_d(q^{-n}) < c_q(d, 0) + O_d(q^{-n})$ (\texttt{thm3\_wrong\_codimension\_eliminated}). If $q \in \{3, 4\}$ and $r \le d - 1$, then $|A \cap C^*| \ge \frac{9}{10}|C^*|$ inside a codimension-$r$ affine subspace $C^*$ with $r \le d - 1$: every $d$-flat $F$ meets $C^*$ in an affine flat of dimension $\ge d - r \ge 1$ (size $\ge q$) with probability $\prod_{i=d-r+1}^d (1 - q^{-i}) \ge 1 - \frac{1}{q}$ (for $q = 3$: $\ge 2/3$; for $q = 4$: $\ge 3/4$), and inside those flats $\E[|F \cap (C^* \setminus A)|] \le \frac{1}{10}|F \cap C^*|$, so Markov's inequality bounds $\Prob[|F \cap A| = 1 \mid |F \cap C^*| \ge q] \le \frac{1/10}{(q - 1)/q} = \frac{q}{10(q - 1)} \le \frac{3}{20}$, giving $\lambda^*_q(n, d, 1, A) \le \frac{1}{q} + (1 - \frac{1}{q})\frac{3}{20} < \frac{1}{2} < c_q(d, 0)$!
+  \item If $r \le d - 1$, then $\lambda = q^{d+1}\alpha \ge (1 - \frac{\eta_0}{\tau}) q^2$ (with $1 - \frac{\eta_0}{\tau} = \frac{79}{90}$ for $q \ge 4$ and $\frac{19}{20}$ for $q = 3$). If $q \ge 5$, $\lambda \ge \frac{79}{90} q^2 > 4 q$; applying Chebyshev's inequality to $Y = |H \cap A|$ at threshold $2 q$ gives $\Prob[Y \le 2 q] \le \frac{\lambda}{(\lambda - 2 q)^2} \le \frac{1}{q}$ (where each flat has good density $\le \frac{M}{M - 1}(1 - \frac{1}{q}) \le 1 - \frac{1}{q} + \frac{1}{q(q + 1)}$ for all $d \ge 1$), while $Y > 2 q$ satisfies $\mathrm{JP}_q(Y) \le \mathrm{JP}_q(2 q) = \frac{2(q - 1)}{3 q - 2}$. Averaging drops below $1 - \frac{1}{q}$ by at least $\frac{(q - 1)^2(q - 2)}{q^2(3 q - 2)} - \frac{1}{q^2(q + 1)} > \frac{1}{q^2}$ for all $q \ge 5, d \ge 1$ (\texttt{thm3\_wrong\_\allowbreak codimension\_eliminated}), giving $\lambda^*_q(n, d, 1, A) < c_q(d, 0) + O_d(q^{-n})$. If $q \in \{3, 4\}$ and $r \le d - 1$, consider the transverse intersection event $\mathcal{T} := \{|F \cap C^*| = q^{d - r}\}$, which has exact probability $\Prob[\mathcal{T}] \ge \prod_{i = d - r + 1}^d (1 - q^{-i}) \ge 1 - \frac{1}{q}$ for every finite $n \ge d$. Conditioned on $\mathcal{T}$, every point of $C^*$ lies in the same number of transverse $d$-flats, so $\E[|F \cap (C^* \setminus A)| \mid \mathcal{T}] = \frac{|C^* \setminus A|}{|C^*|}\,q^{d - r} \le \frac{\eta_0}{\tau}\,q^{d - r}$. Since $|F \cap A| = 1$ on $\mathcal{T}$ requires $|F \cap (C^* \setminus A)| \ge q^{d - r} - 1 \ge \frac{q - 1}{q} q^{d - r}$, Markov's inequality yields $\Prob[|F \cap A| = 1 \mid \mathcal{T}] \le \frac{q}{q - 1}\frac{\eta_0}{\tau}$, hence $\lambda^*_q(n, d, 1, A) \le \frac{1}{q} + (1 - \frac{1}{q})\frac{q}{q - 1}\frac{\eta_0}{\tau} = \frac{1}{q} + \frac{\eta_0}{\tau}$: for $q = 4$ ($\frac{\eta_0}{\tau} = \frac{11}{90}$) this is $\frac{1}{4} + \frac{11}{90} = \frac{67}{180} < \frac{1}{2} < c_4(d, 0)$, and for $q = 3$ ($\frac{\eta_0}{\tau} = \frac{1}{20}$) this is $\frac{1}{3} + \frac{1}{20} = \frac{23}{60} < \frac{1}{2} < c_3(d, 0)$ (\texttt{thm3\_wrong\_\allowbreak codimension\_eliminated}).
 \end{itemize}
 This completes the proof of Theorem~\ref{thm:rigidity}.
 \end{proof}
@@ -401,7 +421,7 @@ Now fix any $L \in \mathcal{L}(A)$, and quotient $\F_q^n$ by $\mathrm{dir}(L)$ v
 
 Let $Z := |P \cap S_L|$. Every point of $\PG(n - 2, q)$ lies in the same fraction of $P \in \Gr_q(n - 1, d)$, and every unordered pair of distinct points is linearly independent, giving
 \begin{align*}
-  \E[Z] &= \theta_{d-1}\delta_L =: \mu_L \ge \frac{1 - q^{-d}}{q(q - 1)}\lambda - O(q^{-n}), \\
+  \E[Z] &= \theta_{d-1}\delta_L =: \mu_L \ge \frac{1 - q^{-d}}{q(q - 1)}\lambda - O_d(q^{-n}), \\
   \E\!\left[\binom{Z}{2}\right] &= \binom{\theta_{d-1}}{2}\frac{|S_L|(|S_L| - 1)}{|\PG(n - 2, q)|(|\PG(n - 2, q)| - 1)} \le \frac{\mu_L^2}{2}.
 \end{align*}
 Hence $\E[Z^2] = \E[Z] + 2\E[\binom{Z}{2}] \le \mu_L + \mu_L^2$, so Paley--Zygmund~\cite{PaleyZygmund1932} gives
@@ -409,7 +429,7 @@ Hence $\E[Z^2] = \E[Z] + 2\E[\binom{Z}{2}] \le \mu_L + \mu_L^2$, so Paley--Zygmu
   \Prob[Z = 0] = 1 - \Prob[Z \ge 1] \le 1 - \frac{\mu_L^2}{\mu_L + \mu_L^2} = \frac{1}{1 + \mu_L}
   \le \frac{q(q - 1)}{q(q - 1) + (1 - q^{-d})\lambda} + O_d(q^{-n}).
 \]
-Multiplying by the prefactor proves~\eqref{eq:pline-ub}.
+Since every full line contains $q \ge 3$ distinct points, $\mu_{\mathrm{line}}(A) \le \frac{|A|(|A| - 1)}{q^n(q^n - 1)} < \alpha^2$ (hence $1 - \eta < 1$). Multiplying by the prefactor (with $O_d(q^{-n})$ allowing dependence on fixed $q, d$) proves~\eqref{eq:pline-ub}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:exact}]
@@ -425,22 +445,22 @@ Fix any prime power $q \ge 320{,}000$, any finite dimension $d \ge 2$, and any s
 \end{equation}
 By~\eqref{eq:cq-def} (\texttt{thm4\_cq\_lower\_bound\_identity}), $c_q(d, 0) > 1 - \frac{1}{q} - \frac{1}{q^2}$, so it suffices to show $(1 - p_{\mathrm{line}}(A))\frac{9}{10 q s} > \frac{1}{q^2} + \frac{1}{q^3}$ (up to $O_d(q^{-n})$).
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
-  \item \emph{Subcase 2a ($\lambda \le (1 + \beta) q$):} Since $\lambda \mapsto \frac{\lambda^2}{q(q - 1) + (1 - q^{-d})\lambda}$ is increasing on $[0, \infty)$ and $q(q - 1) + (1 - q^{-2})(1 + \beta) q = q^2 + \beta q - \frac{1 + \beta}{q} > q^2$ (as $\beta q^2 > 8 \times 10^6 > 2$), Lemma~\ref{lem:pline} gives
+  \item \emph{Subcase 2a ($\lambda \le (1 + \beta) q$):} Substituting $\mu_{\mathrm{line}}(A) = (1 - \eta)\alpha^2 < (1 - \eta_0)\alpha^2 + q^{-n}$ directly into $(1 - \eta)\lambda^2 = M^2\mu_{\mathrm{line}}(A) < (1 - \eta_0)\lambda^2 + M^2 q^{-n}$ in Lemma~\ref{lem:pline} (without dividing by $\alpha^2$, so the $+M^2 q^{-n}$ term is uniformly $O_d(q^{-n})$ for all $\alpha \ge 0$ at fixed $q, d$), and using that $\lambda \mapsto \frac{\lambda^2}{q(q - 1) + (1 - q^{-d})\lambda}$ is increasing on $[0, \infty)$ with $q(q - 1) + (1 - q^{-2})(1 + \beta) q = q^2 + \beta q - \frac{1 + \beta}{q} > q^2$ (as $\beta q^2 > 8 \times 10^6 > 2$), gives
   \[
     1 - p_{\mathrm{line}}(A)
     \ge 1 - (1 - \eta_0)(1 + \beta)^2 - O_d(q^{-n})
     > \frac{1}{487} - O_d(q^{-n})
   \]
-  (\texttt{thm4\_subcase2a\_\allowbreak pbad\_lb}). Since $s > 565$, we have $\frac{1}{487}\cdot\frac{9}{10 q s} > \frac{1}{q^2} + \frac{1}{q^3}$ (\texttt{thm4\_subcase2a\_\allowbreak beats\_cq}).
-  \item \emph{Subcase 2b ($\lambda > (1 + \beta) q$):} Set $Z_+ := \max(0, Y - q) \ge 0$. Since $\E[Y] = \lambda > (1 + \beta) q$ and $\mathrm{Var}(Y) \le \lambda + O_d(q^{-n})$~\cite[Lemma~1(i)]{ErikssonCoprime2026}, we have $\E[Z_+] \ge \E[Y - q] = \lambda - q$ and $\E[Z_+^2] \le \E[(Y - q)^2] = (\lambda - q)^2 + \mathrm{Var}(Y) \le (\lambda - q)^2 + \lambda + O_d(q^{-n})$. By Paley--Zygmund on $Z_+$,
+  (\texttt{thm4\_subcase2a\_\allowbreak pbad\_lb}). Since $s > 565$, polymorphic reflection over ordered commutative rings confirms $\frac{1}{487}\cdot\frac{9}{10 q s} > \frac{1}{q^2} + \frac{1}{q^3}$ (\texttt{thm4\_subcase2a\_\allowbreak beats\_cq}).
+  \item \emph{Subcase 2b ($\lambda > (1 + \beta) q$):} Set $Z_+ := \max(0, Y - q) \ge 0$. Since $\E[Y] = \lambda > (1 + \beta) q$ and $\mathrm{Var}(Y) \le \lambda$ holds exactly for all $n > d + 1$~\cite[Lemma~1(i)]{ErikssonCoprime2026}, we have $\E[Z_+] \ge \E[Y - q] = \lambda - q$ and $\E[Z_+^2] \le \E[(Y - q)^2] = (\lambda - q)^2 + \mathrm{Var}(Y) \le (\lambda - q)^2 + \lambda$. By Paley--Zygmund on $Z_+$,
   \[
     1 - p_{\mathrm{line}}(A)
     \ge \Prob[Y > q]
     = \Prob[Z_+ > 0]
-    \ge \frac{(\lambda - q)^2}{(\lambda - q)^2 + \lambda} - O_d(q^{-n})
-    \ge \frac{\beta^2 q}{\beta^2 q + 1 + \beta} - O_d(q^{-n}),
+    \ge \frac{(\lambda - q)^2}{(\lambda - q)^2 + \lambda}
+    \ge \frac{\beta^2 q}{\beta^2 q + 1 + \beta},
   \]
-  because $t \mapsto \frac{t^2}{t^2 + q + t}$ is strictly increasing for $t = \lambda - q > 0$. Since $s > 565$ and $\beta = \frac{1}{12000}$, Lean~4 verifies $\frac{\beta^2 q}{\beta^2 q + 1 + \beta}\cdot\frac{9}{10 q s} > \frac{1}{q^2} + \frac{1}{q^3}$ (\texttt{thm4\_subcase2b\_pz\_beats\_cq}).
+  because $t \mapsto \frac{t^2}{t^2 + q + t}$ is strictly increasing for $t = \lambda - q > 0$. Since $s > 565$ and $\beta = \frac{1}{12000}$, Lean~4 verifies $\frac{\beta^2 q}{\beta^2 q + 1 + \beta}\cdot\frac{9}{10 q s} > \frac{1}{q^2} + \frac{1}{q^3}$ for all real $s \ge 565$ (\texttt{thm4\_subcase2b\_\allowbreak pz\_beats\_cq}).
 \end{itemize}
 In both subcases of Case~2, $\limsup_{n \to \infty} \lambda^*_q(n, d, 1, A) < c_q(d, 0)$ strictly (by an explicit $q$-dependent gap). Combining Case~1 and Case~2 with the subspace lower bound $\lambda^*_q(d, 1) \ge c_q(d, 0)$ proves $\lambda^*_q(d, 1) = c_q(d, 0)$ and forces any near-extremizing sequence $A_n$ into Case~1, where~\eqref{eq:local-stab} yields $\min_{C^*} |A_n \triangle C^*|/|C^*| \to 0$.
 \end{proof}
@@ -456,7 +476,7 @@ Fix any prime power $q \ge 3$.
   \item If $q \ge 41$ (so $s := \sqrt{q} > 6$), set $\eta_0 := \frac{1}{450}$, $\tau := \frac{1}{55}$, and $\beta := \frac{1}{1000}$. By Theorem~\ref{thm:cliff}(b) (valid for all $q \ge 25, d \ge 2$), every non-line $(d + 1)$-flat drops below $1 - \frac{1}{q}$ by at least $\frac{3}{4 q s}$. For any $A \subseteq \F_q^n$:
   \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
     \item if $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2 + q^{-n}$, Theorem~\ref{thm:rigidity} gives $\lambda^*_q(n, d, 1, A) \le c_q(d, 0) + O_d(q^{-n}) \to c_q(\infty, 0) < 1 - \frac{1}{q} - \frac{1}{q^2} + \frac{1}{q^3} < 1 - \frac{1}{q} - \frac{1}{8000 q^2}$;
-    \item if $\mu_{\mathrm{line}}(A) < (1 - \eta_0)\alpha^2 + q^{-n}$ and $\lambda \le (1 + \beta) q$, letting $n \to \infty$ and $d \to \infty$ in Lemma~\ref{lem:pline} yields $1 - p_{\mathrm{line}}(A) \ge 1 - (1 - \eta_0)(1 + \beta)^2 > \frac{1}{4500}$, giving drop $> \frac{1}{4500}\cdot\frac{3}{4 q s} > \frac{1}{8000 q^2}$ (\texttt{thm5\_universal\_theta\_q2\_crossover});
+    \item if $\mu_{\mathrm{line}}(A) < (1 - \eta_0)\alpha^2 + q^{-n}$ and $\lambda \le (1 + \beta) q$, substituting $(1 - \eta)\lambda^2 < (1 - \eta_0)\lambda^2 + M^2 q^{-n}$ into Lemma~\ref{lem:pline} and letting $n \to \infty$ then $d \to \infty$ yields $1 - p_{\mathrm{line}}(A) \ge 1 - (1 - \eta_0)(1 + \beta)^2 > \frac{1}{4500}$, giving drop $> \frac{1}{4500}\cdot\frac{3}{4 q s} > \frac{1}{8000 q^2}$ (\texttt{thm5\_universal\_\allowbreak theta\_q2\_crossover});
     \item if $\mu_{\mathrm{line}}(A) < (1 - \eta_0)\alpha^2 + q^{-n}$ and $\lambda > (1 + \beta) q$, one-sided Paley--Zygmund on $(Y - q)_+$ gives drop $\ge \frac{\beta^2 q}{\beta^2 q + 1 + \beta}\cdot\frac{3}{4 q s} > \frac{1}{8000 q^2}$ for all $s \ge 6$ (\texttt{thm5\_universal\_theta\_q2\_crossover}). \qedhere
   \end{itemize}
 \end{itemize}
@@ -465,7 +485,7 @@ Fix any prime power $q \ge 3$.
 \begin{proof}[Proof of Theorem~\ref{thm:q2-certs}(b)]
 For each prime power $q \in \{4, 5, 7, 8, 9, 11, 13\}$ and each mode (uniform \emph{all $d \ge 2$} or asymptotic \emph{$d \to \infty$}), let $\bar{c}^{\mathrm{nl}}_{q, d_{\min}}(k)$ denote the exact monotone rational upper bound on $c_{q; d, 1}(k)$ obtained by combining Lemma~\ref{lem:proj-avoid}(i)--(iii) (maximized over $m \in \{2, \dots, \min(k, q)\}$) with the $q$-ary Jensen--Parseval cap~\cite[Theorem~2(c)]{ErikssonCoprime2026}. Notice that every ingredient of $\bar{c}^{\mathrm{nl}}_{q, 2}(k)$ is provably monotone in $d \ge 2$ (\texttt{thm1\_theta\_ratio\_monotone}, \texttt{thm1\_M\_prefactor\_monotone}), so $\bar{c}^{\mathrm{nl}}_{q, 2}(k)$ upper-bounds $c_{q; d, 1}(k)$ simultaneously for \emph{every} finite dimension $d \ge 2$.
 
-For each of the $14$ regimes in Table~\ref{tab:certs}, \texttt{verify\_zero\_float.py} specifies an explicit rational cubic polynomial $P(k) = y_0 + y_1 k + y_2\binom{k}{2} + y_3\binom{k}{3}$ ($y_3 > 0, y_2 < 0$), cutoff $\Lambda$, and Chebyshev threshold $K_{\mathrm{ch}} < \Lambda$, verifying in exact integer/\texttt{Fraction} arithmetic: (1)~$P(k) \ge \bar{c}^{\mathrm{nl}}(k)$ for all $0 \le k \le K_c$, with $P(K_c) \ge 1, \Delta P(K_c) > 0, \Delta^2 P(K_c) > 0, \Delta^3 P = y_3 > 0$ (hence $P(k) > 1$ for all $k \ge K_c$); (2)~$T - Q(\lambda) > 0$ across all $\lambda \in [0, \Lambda]$ via exact rational Sturm root-isolation, independently re-certified by adaptive Bernstein-basis subdivision in \texttt{verify\_independent.py} ($109$ total leaves); and (3)~Chebyshev's Regime~2 bound $\mathrm{UB}_2 \le T$. All $14$ certified values strictly break $1 - 1/q$, and all $5$ overlapping asymptotic values strictly beat~\cite{ErikssonCoprime2026} (Lean~4: \texttt{thm5\_uniform\_d2\_\allowbreak certs\_break\_ceiling}, \texttt{thm5\_asymp\_certs\_\allowbreak break\_ceiling}, \texttt{thm5\_asymp\_certs\_\allowbreak beat\_c42}).
+For each of the $14$ regimes in Table~\ref{tab:certs}, \texttt{verify\_zero\_float.py} specifies an explicit rational cubic polynomial $P(k) = y_0 + y_1 k + y_2\binom{k}{2} + y_3\binom{k}{3}$ ($y_3 > 0, y_2 < 0$), cutoff $\Lambda$, and Chebyshev threshold $K_{\mathrm{ch}} < \Lambda$, verifying in exact integer/\texttt{Fraction} arithmetic: (1)~$P(k) \ge \bar{c}^{\mathrm{nl}}(k)$ for all $0 \le k \le K_c$, with $P(K_c) \ge 1, \Delta P(K_c) > 0, \Delta^2 P(K_c) > 0, \Delta^3 P = y_3 > 0$ (hence $P(k) > 1$ for all $k \ge K_c$); (2)~$T - Q(\lambda) > 0$ across all $\lambda \in [0, \Lambda]$ via exact rational Sturm root-isolation, independently re-certified by adaptive Bernstein-basis subdivision in \texttt{verify\_independent.py} ($109$ total leaves); and (3)~Chebyshev's Regime~2 bound $\mathrm{UB}_2 \le T$. All $14$ certified values strictly break $1 - 1/q$, and all $5$ overlapping asymptotic values strictly beat~\cite{ErikssonCoprime2026} (Lean~4: \texttt{thm5\_uniform\_d2\_\allowbreak certs\_break\_ceiling}, \texttt{thm5\_asymp\_certs\_\allowbreak break\_ceiling}, \texttt{thm5\_asymp\_certs\_\allowbreak beat\_prior}).
 \end{proof}
 
 \begin{table}[t]
@@ -503,8 +523,8 @@ $q = 13$, $d \to \infty$ & $12/13$ & $2883/3125$ & $\mathbf{0.922560}$ & $0.0005
 \subsection{Lean~4.31.0 and Dual Zero-Float Verification Scope}
 
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
-  \item \emph{Constructive Lean~4.31.0 (\texttt{Lean4/\allowbreak FiniteFieldAffineStatsExact/\allowbreak MainTheorems.lean}):} $32$ audited theorems (\texttt{AuditAxioms.lean}: zero \texttt{sorry}, zero warnings, zero Mathlib dependencies, zero \texttt{Classical.choice}; $25$ theorems depend only on core \texttt{propext} and \texttt{Quot.sound}, and $7$ purely decidable theorems use zero axioms) formalize the complete algebraic, Baer-barrier, monotonicity, Bonferroni-indicator, Freiman-$4/3$, Paley--Zygmund, and threshold core across Theorems~\ref{thm:cliff}--\ref{thm:q2-certs}, including the verified bivariate ring reflection engine (\texttt{BExpr.norm\_eval}, \texttt{bexpr\_nonneg\_\allowbreak of\_norm}), exact Baer factorization (\texttt{thm1\_jp\_at\_sqrt\_q\_\allowbreak plus\_1\_identity}), all $3$ Freiman-$4/3$ parameter sets, the exact large-$q$ threshold $q_0 = 320{,}000$ (\texttt{thm4\_subcase2a\_\allowbreak beats\_cq}, \texttt{thm4\_subcase2b\_\allowbreak pz\_beats\_cq}), the universal $\frac{1}{8000 q^2}$ crossover (\texttt{thm5\_universal\_\allowbreak theta\_q2\_crossover}), and all $14$ Theorem~\ref{thm:q2-certs}(b) ceiling-break and Cycle~42 improvement checks. Standard finite-geometry, trace-character Fourier, Lagrange subgroup, and affine-flat averaging steps are proved in prose in Sections~\ref{sec:cliff}--\ref{sec:q2-certs}.
-  \item \emph{Dual AST-audited zero-float Python verifiers:} \texttt{verify\_zero\_float.py} ($6/6$ checks PASS) and \texttt{verify\_independent.py} ($4/4$ checks PASS) use strictly Python standard-library exact integer and \texttt{Fraction} arithmetic, self-auditing their ASTs for zero floating-point literals or calls. They verify Theorem~\ref{thm:cliff} across $30$ prime powers $q \in [3, 320003]$, exhaustively audit all $65{,}536$ subsets of $\F_4^2$ ($20$ exact lines at $16/20$, all $65{,}516$ non-line subsets $\le 13/20$, Baer $k = 6$ max $12/20$), check Theorem~\ref{thm:local} on all single-point perturbations of a hyperplane in $\F_3^3$, verify Lemma~\ref{lem:freiman43} directly on $\F_3^3$, verify Theorems~\ref{thm:exact} and~\ref{thm:q2-certs}(a), and certify all $14$ Table~\ref{tab:certs} bounds independently via exact Sturm sequences and $109$-leaf adaptive Bernstein subdivision.
+  \item \emph{Constructive Lean~4.31.0 (\texttt{Lean4/\allowbreak FiniteField\allowbreak AffineStatsExact/\allowbreak MainTheorems.lean}):} $41$ audited theorems (\texttt{AuditAxioms.lean}: zero \texttt{sorry}, zero warnings, zero Mathlib dependencies, zero \texttt{Classical.choice}; $32$ theorems depend only on core \texttt{propext} and \texttt{Quot.sound}, and $9$ purely decidable theorems use zero axioms) formalize the complete algebraic, non-line cliff (Ranges~1--3 including Cases~M1--M3 for all real $q \ge 16$ and exact decidable verification for $q \in \{3, 4, 5, 7, 8, 9, 11, 13\}$), monotonicity, Bonferroni-indicator, Freiman-$4/3$, Paley--Zygmund, and threshold core across Theorems~\ref{thm:cliff}--\ref{thm:q2-certs}. In particular, Section~0B defines a self-contained \texttt{OrderedCommRing} typeclass and proves the bivariate polynomial reflection theorems (\texttt{norm\_evalR}, \texttt{bexpr\_nonneg\_\allowbreak of\_normR}) over \emph{arbitrary} ordered commutative rings (in particular~$\mathbb{R}$), so every square-root inequality involving $s = \sqrt{q}$ holds formally for all real $s \ge s_0$ (both square and non-square prime powers~$q$). The file also formalizes exact Baer factorization (\texttt{thm1\_jp\_at\_sqrt\_q\_\allowbreak plus\_1\_identity}), both Freiman-$4/3$ parameter sets, wrong-codimension elimination for all $q \ge 3, d \ge 1$, the exact large-$q$ threshold $q_0 = 320{,}000$ (\texttt{thm4\_subcase2a\_\allowbreak beats\_cq}, \texttt{thm4\_subcase2b\_\allowbreak pz\_beats\_cq}), the universal $\frac{1}{8000 q^2}$ crossover (\texttt{thm5\_universal\_\allowbreak theta\_q2\_crossover}), and all $14$ Theorem~\ref{thm:q2-certs}(b) ceiling-break and prior-improvement checks. Standard finite-geometry, trace-character Fourier, Lagrange subgroup, and affine-flat averaging steps are proved in prose in Sections~\ref{sec:cliff}--\ref{sec:q2-certs}.
+  \item \emph{Dual AST-audited zero-float Python verifiers:} \texttt{verify\_zero\_float.py} ($6/6$ checks PASS) and \texttt{verify\_independent.py} ($4/4$ checks PASS) use strictly Python standard-library exact integer and \texttt{Fraction} arithmetic, self-auditing their ASTs for zero floating-point literals or calls. They exhaustively verify Theorem~\ref{thm:cliff} across all $113$ prime powers $q \in [3, 500]$ plus large prime powers up to $320{,}003$ (confirming exact Baer dominance for every $q \ge 16$), exhaustively audit all $65{,}536$ subsets of $\F_4^2$ ($20$ exact lines at $16/20$, all $65{,}516$ non-line subsets $\le 13/20$, $d \to \infty$ lift $\le 39/64$, $d = 2$ lift $\le 13/21$, Baer $k = 6$ max $12/20$), check Theorem~\ref{thm:local} on all single-point perturbations of a hyperplane in $\F_3^3$, verify Lemma~\ref{lem:freiman43} directly on $\F_3^3$, verify Theorems~\ref{thm:exact} and~\ref{thm:q2-certs}(a), and certify all $14$ Table~\ref{tab:certs} bounds independently via exact Sturm sequences and $109$-leaf adaptive Bernstein subdivision.
 \end{itemize}
 
 \subsection{Open Problems}

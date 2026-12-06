@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Independent AST-audited pure-stdlib zero-float verifier for Cycle 43 (ARR-2026-12NAJK3WHW9HJVBS).
+Independent AST-audited pure-stdlib zero-float verifier for ARR-2026-12NAJK3WHW9HJVBS.
 
 Cross-checks the primary verifier using completely independent algorithms:
-  1. Adaptive Bernstein-basis subdivision (NO Sturm sequences!) re-certifying all 14 Theorem 5(b) bounds.
-  2. Direct exhaustive enumeration of non-line subsets in F_3^2 and F_4^2 verifying Theorem 1 exact
-     non-line hyperplane cliff directly from raw point-line incidences (no formulas).
-  3. Direct finite-group Freiman-4/3 subgroup theorem verification on F_3^3 and F_5^2 + exact
-     subspace perturbation verification of Theorem 2 on F_4^2 (all 16 subsets near a line).
-  4. Independent rational verification of the Baer-barrier crossover at q = 256, exact large-q
+  1. Adaptive Bernstein-basis subdivision (NO Sturm sequences) re-certifying all 14 Theorem 5(b) bounds.
+  2. Exhaustive enumeration of ALL 65,536 subsets of F_4^2 verifying Theorem 1 exact non-line
+     hyperplane incidence bounds directly from raw point-line incidences (no formulas).
+  3. Direct finite-group Freiman-4/3 subgroup verification on F_3^3 (all 13 one- and two-dimensional
+     subspaces) + exact single-point perturbation audit of Theorem 2 on a hyperplane in F_3^3.
+  4. Independent rational verification of the exact Baer identity for s = 2..100, exact large-q
      determination at q = 320,000, and universal Theta(q^{-2}) crossover at q = 40/41.
 """
 import ast
@@ -162,11 +162,13 @@ def independent_check_2_f4_plane_exhaustive() -> None:
     assert nonline_by_k[5] == 13
     assert nonline_by_k[6] == 12  # Baer subplane PG(2,2)\{pt} achieves 12/20 (lifted 9/16 = (3/4)^2!)
     # Check Theorem 1 lifted non-line bound holds on EVERY non-line subset of F_4^2:
-    # 3*13/64 = 39/64 = 0.609375 < 3/4 - 1/(6*4*2) = 3/4 - 1/48
+    # d -> infinity lift: (3/4)*(13/16) = 39/64 = 0.609375 < 3/4 - 1/48;
+    # finite d = 2 lift in F_4^3: (4*13)/(4*21) = 13/21 = 0.619048 < 3/4 - 1/48.
     assert Fraction(3 * max_nonline_m1, 64) < Fraction(3, 4) - Fraction(1, 48)
+    assert Fraction(max_nonline_m1, 21) < Fraction(3, 4) - Fraction(1, 48)
     print(
         "[PASS] Independent Check 2: Exhaustive F_4^2 audit over ALL 65,536 subsets verified "
-        "(20 exact lines = 16/20, ALL 65,516 non-line subsets <= 13/20, lifted <= 39/64, Baer k=6 max=12/20)"
+        "(20 exact lines = 16/20, ALL 65,516 non-line subsets <= 13/20, d->inf lift <= 39/64, d=2 lift <= 13/21, Baer k=6 max=12/20)"
     )
 
 

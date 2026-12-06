@@ -84,37 +84,48 @@ def exact_c_bar_monotone(q: int, k: int, d_min: int | None = None) -> Fraction:
     res = jp
     if best_mb < res:
         res = best_mb
+    # Capping non-line flats (k >= q + 1) by 1 - 1/q uses Theorem 1 (verified in Check 1).
     ceil = Fraction(q - 1, q)
     return res if res < ceil else ceil
 
 
+def is_prime_power(n: int) -> bool:
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            while n % d == 0:
+                n //= d
+            return n == 1
+        d += 1
+    return True
+
+
 def check_1_theorem_1_nonline_cliff() -> None:
-    # Verify exact closed-form 5-case Theorem 1 proof across 30 prime powers q in [4..320003]
-    # (and exact F_3 small-k non-line cliff at q=3)
-    prime_powers = [
-        4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31, 32,
-        49, 64, 81, 101, 121, 128, 256, 521, 997, 2003, 10007, 65536, 320003,
+    # Exhaustively verify ALL 107 prime powers q in [4..500] plus large prime powers up to 320,003
+    # (together with q = 3, covering 114 prime powers in total), matching the non-asymptotic proof
+    # using uniform r_2 = ceil(sqrt(q)) (Case M2) and r_3 = min(q, ceil(sqrt(q)) + 1) (Case M3).
+    prime_powers = [q for q in range(4, 501) if is_prime_power(q)] + [
+        521, 997, 2003, 10007, 65536, 320003,
     ]
     for q in prime_powers:
         ceil = Fraction(q - 1, q)
         s_hi = isqrt_ceil(q)
-        s_lo = math.isqrt(q)
         r1 = Fraction(q * q - 1, q ** 3 - 1)
         fac = Fraction(q ** 3, q ** 3 - 1)
         # (a) 2 <= k <= q (non-line): exact finite-d=2 drop
         g_leq = Fraction((q - 1) * (q * q - 1), q * (q ** 3 - 1))
         # (b) u >= sqrt(q) + 1: exact Baer-barrier drop (q - 1) / (q * (q + 1) * (sqrt(q) + 1))
-        # Check directly via exact squared integer inequalities (avoiding s_hi ceiling loss):
-        #   > 1/(6*q*sqrt(q)) <=> (5*q - 7)^2 * q > (q + 1)^2 (for q >= 4)
-        #   > 3/(4*q*sqrt(q)) <=> (q - 7)^2 * q > 9 * (q + 1)^2 (for q >= 25)
-        #   > 9/(10*q*sqrt(q)) <=> (q - 19)^2 * q > 81 * (q + 1)^2 (for q >= 256)
         assert (5 * q - 7) * (5 * q - 7) * q > (q + 1) * (q + 1)
         if q >= 25:
             assert (q - 7) * (q - 7) * q > 9 * (q + 1) * (q + 1)
         if q >= 256:
             assert (q - 19) * (q - 19) * q > 81 * (q + 1) * (q + 1)
-        # (c) 1 <= u < sqrt(q) + 1: Cases M1, M2, M3
+        # (c) 1 <= u < sqrt(q) + 1: uniform Cases M1, M2, M3
         g_m1, g_m2, g_m3 = Fraction(1), Fraction(1), Fraction(1)
+        r2 = min(q, s_hi)
+        r3 = min(q, s_hi + 1)
         for u in range(1, s_hi + 2):
             if (u - 1) * (u - 1) >= q:
                 continue
@@ -123,7 +134,6 @@ def check_1_theorem_1_nonline_cliff() -> None:
                 if val1 < g_m1:
                     g_m1 = val1
             if u + 1 <= q:
-                r2 = min(q, s_hi) if 4 * u * u <= q else max(2, u)
                 assert r2 <= 1 + ceil_div(q - 1, u)
                 ub2 = (
                     (u + 1) * (Fraction(1) - r2 * r1 + Fraction(r2 * (r2 - 1), 2 * q * q))
@@ -133,7 +143,6 @@ def check_1_theorem_1_nonline_cliff() -> None:
                 if val2 < g_m2:
                     g_m2 = val2
             if u >= 2:
-                r3 = u + 1 if 4 * u * u >= q else min(q, isqrt_ceil(4 * q))
                 assert r3 <= 1 + ceil_div(q, u - 1)
                 ub3 = (q + u) * (Fraction(1) - r3 * r1 + Fraction(r3 * (r3 - 1), 2 * q * q)) / q
                 val3 = ceil - ub3
@@ -141,20 +150,22 @@ def check_1_theorem_1_nonline_cliff() -> None:
                     g_m3 = val3
         g_min = min(g_leq, g_m1, g_m2, g_m3)
         # Check g_min > 1/(6 * q * sqrt(q)) <=> 36 * q^3 * g_min^2 > 1
-        assert 36 * (q ** 3) * g_min * g_min > 1, f"All-q>=4 cliff failed at q={q}"
+        assert g_min > 0 and 36 * (q ** 3) * g_min * g_min > 1, f"All-q>=4 cliff failed at q={q}"
+        if q >= 16:
+            # For ALL q >= 16, g_min strictly exceeds 1/(q*sqrt(q)) > (q-1)/(q*(q+1)*(sqrt(q)+1))!
+            assert (q ** 3) * g_min * g_min > 1, f"q>=16 Baer dominance failed at q={q}"
         if q >= 25:
-            # Check g_min > 3/(4 * q * sqrt(q)) <=> 16 * q^3 * g_min^2 > 9
             assert 16 * (q ** 3) * g_min * g_min > 9, f"q>=25 cliff failed at q={q}"
         if q >= 256:
-            # Check g_min > 9/(10 * q * sqrt(q)) <=> 100 * q^3 * g_min^2 > 81
             assert 100 * (q ** 3) * g_min * g_min > 81, f"q>=256 cliff failed at q={q}"
-    # Check q = 3 exact non-line cliff: max non-line ratio at d>=2 is (27/26)*(14/27) = 7/13,
-    # gap = 2/3 - 7/13 = 5/39; verify 36 * 27 * (5/39)^2 > 1
-    g3 = Fraction(2, 3) - Fraction(7, 13)
-    assert g3 == Fraction(5, 39) and 36 * 27 * g3 * g3 > 1
+    # Check q = 3 exact non-line cliff: Prop. 1 of [ErikssonCoprime2026] gives <= 7/13 for k <= 5,
+    # while JP_3(k) <= JP_3(6) = 4/7 for all k >= 6; 7/13 < 4/7 and drop = 2/3 - 4/7 = 2/21 > 1/(6*3*sqrt(3)).
+    assert Fraction(7, 13) < Fraction(4, 7)
+    g3 = Fraction(2, 3) - Fraction(4, 7)
+    assert g3 == Fraction(2, 21) and 36 * 27 * g3 * g3 > 1
     print(
-        f"[PASS] Check 1: Theorem 1 universal non-line cliff verified across {len(prime_powers) + 1} prime powers "
-        "(q=3..320003, all d>=2: >1/(6*q*sqrt(q)) all q>=3, >3/(4*q*sqrt(q)) all q>=25, >9/(10*q*sqrt(q)) all q>=256)"
+        f"[PASS] Check 1: Theorem 1 universal non-line cliff verified across ALL {len(prime_powers) + 1} prime powers "
+        "(all prime powers q in [3..500] plus large q up to 320,003; exact Baer dominance for all q>=16)"
     )
 
 
@@ -429,8 +440,16 @@ def sturm_no_roots_positive(p: list[Fraction], a: Fraction, b: Fraction) -> bool
 
 
 def frac_str(f: Fraction, digits: int = 6) -> str:
+    """Truncate (round strictly downward) a nonnegative Fraction to `digits` decimal places."""
     scale = 10 ** digits
     n = (f.numerator * scale) // f.denominator
+    return f"{n // scale}.{n % scale:0{digits}d}"
+
+
+def frac_str_ceil(f: Fraction, digits: int = 6) -> str:
+    """Round strictly upward (ceiling) a nonnegative Fraction to `digits` decimal places."""
+    scale = 10 ** digits
+    n = (f.numerator * scale + f.denominator - 1) // f.denominator
     return f"{n // scale}.{n % scale:0{digits}d}"
 
 
@@ -464,8 +483,8 @@ def check_6_theorem_5b_sturm_certs() -> None:
         ub2 = p_le * cap_lo + (1 - p_le) * jp_tail
         assert ub2 <= T_ex, f"{label}: Chebyshev UB2 {ub2} > T {T_ex}"
         print(
-            f"   [{label:14s}] T = {T_ex.numerator:>6d}/{T_ex.denominator:<6d} ({frac_str(T_ex)}) < 1 - 1/{q:<2d} "
-            f"| margin >= {frac_str(ceil - T_ex)} | Cheb = {frac_str(ub2)} | Sturm PASS"
+            f"   [{label:14s}] T = {T_ex.numerator:>6d}/{T_ex.denominator:<6d} ({frac_str_ceil(T_ex)}) < 1 - 1/{q:<2d} "
+            f"| margin >= {frac_str(ceil - T_ex)} | Cheb <= {frac_str_ceil(ub2)} | Sturm PASS"
         )
     print("[PASS] Check 6: All 14 exact rational Sturm + Chebyshev certificates verified (0 floats)")
 
