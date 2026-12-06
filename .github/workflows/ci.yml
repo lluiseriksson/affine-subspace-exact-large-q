@@ -37,4 +37,4 @@ jobs:
           if grep -q "sorryAx" audit_out.txt; then echo "ERROR: sorryAx found!"; exit 1; fi
           TOTAL=$(grep -c -E "depends on axioms|does not depend on any axioms" audit_out.txt)
           echo "Audited theorems: $TOTAL"
-          test "$TOTAL" -eq 32
+          test "$TOTAL" -eq 41

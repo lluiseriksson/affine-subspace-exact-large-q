@@ -6,8 +6,8 @@ Cross-checks the primary verifier using completely independent algorithms:
   1. Adaptive Bernstein-basis subdivision (NO Sturm sequences) re-certifying all 14 Theorem 5(b) bounds.
   2. Exhaustive enumeration of ALL 65,536 subsets of F_4^2 verifying Theorem 1 exact non-line
      hyperplane incidence bounds directly from raw point-line incidences (no formulas).
-  3. Direct finite-group Freiman-4/3 subgroup verification on F_3^3 (all 13 one- and two-dimensional
-     subspaces) + exact single-point perturbation audit of Theorem 2 on a hyperplane in F_3^3.
+  3. Direct finite-group Freiman-4/3 subgroup closure verification on all symmetric 7-subsets of a
+     hyperplane in F_3^3 (confirming Gamma + Gamma is an exact subgroup H).
   4. Independent rational verification of the exact Baer identity for s = 2..100, exact large-q
      determination at q = 320,000, and universal Theta(q^{-2}) crossover at q = 40/41.
 """
@@ -111,7 +111,7 @@ def independent_check_1_bernstein() -> None:
 
 
 # ============================================================================
-# INDEPENDENT CHECK 2: Exhaustive F_4^2 (65,536 subsets!) & F_3^2 Non-Line Cliff
+# INDEPENDENT CHECK 2: Exhaustive F_4^2 (65,536 subsets) Non-Line Cliff
 # ============================================================================
 
 # F_4 arithmetic: elements 0, 1, 2 (w), 3 (w+1) with w^2 = w + 1
@@ -173,7 +173,7 @@ def independent_check_2_f4_plane_exhaustive() -> None:
 
 
 # ============================================================================
-# INDEPENDENT CHECK 3: Direct Freiman-4/3 Subgroup Verification & F_4^2 Stability
+# INDEPENDENT CHECK 3: Direct Freiman-4/3 Subgroup Verification on F_3^3
 # ============================================================================
 
 def independent_check_3_freiman_and_stability() -> None:

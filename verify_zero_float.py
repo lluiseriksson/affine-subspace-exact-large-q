@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Primary AST-audited pure-stdlib zero-float verifier for Cycle 43 (ARR-2026-12NAJK3WHW9HJVBS):
+Primary AST-audited pure-stdlib zero-float verifier for ARR-2026-12NAJK3WHW9HJVBS:
   "Exact Affine Subspace Statistics lambda*_q(d, 1) = c_q(d, 0) over Large Finite Fields F_q^n,
    Local Subspace Stability, and Optimal Theta(q^{-2}) Breaking of the 1 - 1/q Coprime Barrier"
 
@@ -103,8 +103,8 @@ def is_prime_power(n: int) -> bool:
 
 
 def check_1_theorem_1_nonline_cliff() -> None:
-    # Exhaustively verify ALL 107 prime powers q in [4..500] plus large prime powers up to 320,003
-    # (together with q = 3, covering 114 prime powers in total), matching the non-asymptotic proof
+    # Exhaustively verify ALL 112 prime powers q in [4..500] plus 6 large prime powers up to 320,003
+    # (together with q = 3, covering 119 prime powers in total), matching the non-asymptotic proof
     # using uniform r_2 = ceil(sqrt(q)) (Case M2) and r_3 = min(q, ceil(sqrt(q)) + 1) (Case M3).
     prime_powers = [q for q in range(4, 501) if is_prime_power(q)] + [
         521, 997, 2003, 10007, 65536, 320003,

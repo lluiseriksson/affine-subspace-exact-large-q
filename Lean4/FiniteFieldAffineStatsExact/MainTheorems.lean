@@ -882,7 +882,7 @@ theorem thm1_case_M1_all_real_q_ge_9 {R : Type} [OrderedCommRing R] (s : R) (hs 
 
 /-- (16) Non-asymptotic Case M2 (`m = u + 1`) monotonicity in `u` for ALL real `q ≥ 9` (`s ≥ 3`):
     with uniform choice `r_2 = ⌈√q⌉ ≥ s`, the upper bound uses `f_q(r_2) ≤ f_q(s)` (by `thm1_bonf2_monotone_in_r`).
-    The coefficient of `u` in `D_M2(s^2, u, s)` has positive denominator `2*s^5*(s^6 - 1)` and numerator
+    The coefficient of `u` in `D_M2(s^2, u, s)` has positive denominator `2*s^5*(s^4 + s^2 + 1)` and numerator
     `2*s^6 - 5*s^5 + 3*s^4 - 3*s^3 + s^2 - s + 1 ≥ 1` for all `s ≥ 3` in ANY `OrderedCommRing R`!
     Thus `D_M2(s^2, u, s)` attains its minimum over `u ≥ 1` at `u = 1`. -/
 theorem thm1_case_M2_coeff_u_pos {R : Type} [OrderedCommRing R] (s : R) (hs : rle (ofIntR 3) s) :
@@ -894,9 +894,8 @@ theorem thm1_case_M2_coeff_u_pos {R : Type} [OrderedCommRing R] (s : R) (hs : rl
 
 /-- (17) Non-asymptotic Case M2 cliff for ALL real `q ≥ 16` (`s = √q ≥ 4` in ANY `OrderedCommRing R`)
     and ALL `1 ≤ u < s + 1`: at the worst-case endpoint `u = 1`,
-    `D_M2(s^2, 1, s) - 1/s^3` has denominator `s^5*(s^6 - 1)` and numerator
-    `s^8 - 4*s^7 + 5*s^6 - 4*s^5 - 2*s^4 + 3*s^3 + s^2 - s + 1 ≥ 1` for all `s ≥ 4`!
-    (Verified directly by polynomial identity from the unsimplified `D_M2(s^2, 1, s) - 1/s^3`.) -/
+    `2*s^5*(s^6 - 1)*(D_M2(s^2, 1, s) - 1/s^3) = 2*(s^8 - 4*s^7 + s^6 - 2*s^4 + 3*s^3 + s^2 + s - 1) ≥ 1`
+    for all `s ≥ 4` (verified directly from the unsimplified `D_M2(s^2, 1, s) - 1/s^3`). -/
 theorem thm1_case_M2_all_real_q_ge_16 {R : Type} [OrderedCommRing R] (s : R) (hs : rle (ofIntR 4) s) :
     rle rzero (evalR (rsub s (ofIntR 4)) rzero
       (let S : BExpr := X + c 4
